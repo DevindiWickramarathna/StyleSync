@@ -99,6 +99,29 @@ CREATE TABLE saved_item(
 );
 
 
+CREATE TABLE alert_subscription (
+    subscription_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+    variant_id BIGINT NOT NULL,
+
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_alert_user
+        FOREIGN KEY (user_id)
+        REFERENCES app_user(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_alert_variant
+        FOREIGN KEY (variant_id)
+        REFERENCES product_variant(variant_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_user_variant
+        UNIQUE (user_id, variant_id)
+);
+
 
 
 
