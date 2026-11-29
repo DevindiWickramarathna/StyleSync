@@ -95,17 +95,18 @@ Important attribute: `enabled`.
 
 The following ER diagram represents the initial StyleSync database structure.
 
+
 ```mermaid
 erDiagram
-    USER |X|--o{ BOARD : owns
-    BOARD |X|--o{ SAVED_ITEM : contains
-    PRODUCT |X|--o{ SAVED_ITEM : referenced_by
-    STORE |X|--o{ PRODUCT : lists
-    PRODUCT |X|--o{ PRODUCT_VARIANT : offers
-    USER |X|--o{ ALERT_SUBSCRIPTION : creates
-    PRODUCT_VARIANT |X|--o{ ALERT_SUBSCRIPTION : monitored_by
+    APP_USER ||--o{ BOARD : owns
+    BOARD ||--o{ SAVED_ITEM : contains
+    PRODUCT ||--o{ SAVED_ITEM : referenced_by
+    STORE ||--o{ PRODUCT : lists
+    PRODUCT ||--o{ PRODUCT_VARIANT : offers
+    APP_USER ||--o{ ALERT_SUBSCRIPTION : creates
+    PRODUCT_VARIANT ||--o{ ALERT_SUBSCRIPTION : monitored_by
 
-    USER {
+    APP_USER {
         bigint user_id PK
         string email UK
         string password_hash
@@ -159,6 +160,7 @@ erDiagram
         boolean enabled
     }
 ```
+
 
 ## 5. Database Relationships
 
