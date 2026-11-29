@@ -105,6 +105,10 @@ erDiagram
     PRODUCT ||--o{ PRODUCT_VARIANT : offers
     APP_USER ||--o{ ALERT_SUBSCRIPTION : creates
     PRODUCT_VARIANT ||--o{ ALERT_SUBSCRIPTION : monitored_by
+    PRODUCT_VARIANT ||--o{ INVENTORY_OBSERVATION : records
+    APP_USER ||--o{ NOTIFICATION : receives
+    ALERT_SUBSCRIPTION ||--o{ NOTIFICATION : generates
+    INVENTORY_OBSERVATION ||--o{ NOTIFICATION : triggers
 
     APP_USER {
         bigint user_id PK
@@ -159,6 +163,24 @@ erDiagram
         bigint variant_id FK
         boolean enabled
     }
+    INVENTORY_OBSERVATION{
+        bigint observation_id PK
+        bigint variant_id FK
+        string status
+        string source
+        string source_event_key UK
+        datetime observed_at
+    }
+     NOTIFICATION {
+        bigint notification_id PK
+        bigint user_id FK
+        bigint subscription_id FK
+        bigint observation_id FK
+        string message
+        boolean is_read
+        datetime created_at
+    }
+
 ```
 
 
